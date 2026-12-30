@@ -181,16 +181,28 @@ class TestCaseRunner(unittest.TestCase):
             with self.assertRaises(ValueError):
                 _common.workdir_has_excluded_symlink(repo_many, [str(vault)], max_entries=2)
 
-            # Unlistable directory MUST fail closed (raise ValueError)
+            # Unlistable directory MUST fail closed (raise ValueError), even under root containers
             repo_chmod = root / "repo-chmod"
             locked = repo_chmod / "locked"
             locked.mkdir(parents=True)
-            os.chmod(str(locked), 0o300)
-            try:
-                with self.assertRaises(ValueError):
-                    _common.workdir_has_excluded_symlink(repo_chmod, [str(vault)])
-            finally:
-                os.chmod(str(locked), 0o700)
+            if hasattr(os, "geteuid") and os.geteuid() != 0:
+                os.chmod(str(locked), 0o300)
+                try:
+                    with self.assertRaises(ValueError):
+                        _common.workdir_has_excluded_symlink(repo_chmod, [str(vault)])
+                finally:
+                    os.chmod(str(locked), 0o700)
+            else:
+                orig_scandir = os.scandir
+
+                def deny_locked(p):
+                    if Path(p).resolve() == locked.resolve():
+                        raise PermissionError("simulated unlistable directory under root")
+                    return orig_scandir(p)
+
+                with mock.patch("os.scandir", side_effect=deny_locked):
+                    with self.assertRaises(ValueError):
+                        _common.workdir_has_excluded_symlink(repo_chmod, [str(vault)])
 
             # Symlink loop MUST NOT crash with RuntimeError on Python 3.9–3.12!
             repo_loop = root / "repo-loop"
