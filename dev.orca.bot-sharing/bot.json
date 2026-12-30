@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "name": "Sherlock Bot",
+  "avatar": {
+    "mascot": "F1",
+    "color": "#ffffff",
+    "outfit": "reviewer"
+  },
+  "purpose": "I stress-test engineering plans, break weak assumptions, run blind 3-agent comparisons, trace claims to primary sources, design cheapest falsification tests, and call stop-gates on rabbit holes.",
+  "agentHint": "codex",
+  "skills": [
+    {
+      "name": "sherlock-setup"
+    },
+    {
+      "name": "stress-test"
+    },
+    {
+      "name": "investigate"
+    },
+    {
+      "name": "stop-gate"
+    }
+  ],
+  "tools": [],
+  "connectors": [],
+  "schedules": [],
+  "eventSuggestions": [],
+  "memory": [],
+  "setupNote": "Sherlock Bot is an on-demand, read-only adversarial investigator (no noisy daily cron). On first run, it detects which AI CLIs are installed on your host so it can run genuinely isolated commit-before-compare multi-agent investigations across model families (or isolated single-CLI sub-runs if only one CLI is installed), and saves `memory/sherlock-config.md`. Every skill works standalone via an Orca share link; optionally clone https://github.com/rolottr/orca-sherlock-bot for the blind 3-agent orchestrator (`tools/case_runner.py`) and strict Case File evidence validator (`tools/check_case.py`)."
+}
