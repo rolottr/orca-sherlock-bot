@@ -6,7 +6,7 @@ A shareable [Orca](https://github.com/stablyai/orca) bot package for **Sherlock 
 
 Built around eight high-leverage "manual mode" reasoning protocols — **commit-before-compare 3-agent panels**, **minimal counterexamples**, **linchpin assumption reversals**, **cheapest falsification tests**, **crucial distinguishing experiments**, **primary-source claim audits**, **sunk-cost stop gates**, and the **decision-change stopping rule** — Sherlock Bot grounds every investigation in your actual codebase, logs, and primary sources and delivers a crisp, validated Markdown **Case File**.
 
-> **Orca Share Link:** *(Pending — link will be added here once published via Orca Settings → Share.)*
+> **Orca Share Link:** https://share.orca.dev/bots/share/e3a1d45c629549c9a35d42e41d8970cd
 
 ## What is included
 
@@ -76,7 +76,11 @@ Every skill in `skills/*/SKILL.md` is self-contained and works immediately via a
 
 ### Option 1: Install via Orca Share Link
 
-Once the Orca Cloud share link is published above, open Orca → **+** → **New bot** → **From a link…** and paste the share link.
+Open Orca → **+** → **New bot** → **From a link…** and paste:
+
+```text
+https://share.orca.dev/bots/share/e3a1d45c629549c9a35d42e41d8970cd
+```
 
 ### Option 2: Copy `SOUL.md` and `skills/` into an Orca bot home
 
